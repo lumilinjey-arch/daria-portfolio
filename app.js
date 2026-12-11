@@ -1,0 +1,6 @@
+const gallery=document.querySelector('#gallery');
+const dialog=document.querySelector('#case');
+const names={art:['Первый кейс','Второй кейс'],design:['Дизайн / 01','Дизайн / 02'],illustration:['Иллюстрация / 01','Иллюстрация / 02']};
+function render(category){gallery.replaceChildren();names[category].forEach((name,i)=>{const card=document.createElement(category==='art'?'button':'article');card.className='card';card.innerHTML=`<div class="artwork"><b>${['Скоро здесь','Новая история'][i]}</b><small>МЕСТО ДЛЯ РАБОТЫ / 0${i+1}</small></div><div class="card-meta"><span>${name}</span><span>${category==='art'?'Открыть шаблон ↗':'Материалы ожидаются'}</span></div>`;if(category==='art')card.addEventListener('click',()=>dialog.showModal());gallery.append(card);});}
+document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',String(b===button));});render(button.dataset.filter);}));
+document.querySelector('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});render('art');
