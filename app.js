@@ -47,3 +47,35 @@ const sectionObserver = new IntersectionObserver(entries => {
   }
 }, { rootMargin: '-10% 0px -55% 0px', threshold: 0 });
 navLinks.forEach(link => { const section = document.querySelector(link.hash); if (section) sectionObserver.observe(section); });
+
+// Future portfolio images: set data-gallery and data-caption on image links.
+const viewer = document.querySelector('#image-viewer');
+const viewerImage = document.querySelector('#viewer-image');
+let viewerItems = [], viewerIndex = 0;
+function showImage(index) {
+  viewerIndex = index;
+  const item = viewerItems[index];
+  viewerImage.src = item.href;
+  viewerImage.alt = item.dataset.caption || item.querySelector('img')?.alt || 'Работа Дарьи';
+  document.querySelector('#viewer-caption').textContent = viewerImage.alt;
+  document.querySelector('#image-counter').textContent = `${index + 1} / ${viewerItems.length}`;
+  document.querySelector('#viewer-prev').disabled = index === 0;
+  document.querySelector('#viewer-next').disabled = index === viewerItems.length - 1;
+}
+document.addEventListener('click', event => {
+  const item = event.target.closest('a[data-gallery]');
+  if (!item) return;
+  event.preventDefault();
+  viewerItems = [...document.querySelectorAll('a[data-gallery]')].filter(link => link.dataset.gallery === item.dataset.gallery);
+  showImage(viewerItems.indexOf(item));
+  viewer.showModal();
+  document.body.classList.add('case-open');
+});
+document.querySelector('#viewer-close').addEventListener('click', () => viewer.close());
+document.querySelector('#viewer-prev').addEventListener('click', () => { if(viewerIndex > 0) showImage(viewerIndex - 1); });
+document.querySelector('#viewer-next').addEventListener('click', () => { if(viewerIndex < viewerItems.length - 1) showImage(viewerIndex + 1); });
+viewer.addEventListener('keydown', event => {
+  if(event.key === 'ArrowLeft' && viewerIndex > 0) { event.preventDefault(); showImage(viewerIndex - 1); }
+  if(event.key === 'ArrowRight' && viewerIndex < viewerItems.length - 1) { event.preventDefault(); showImage(viewerIndex + 1); }
+});
+viewer.addEventListener('close', () => { if(!dialog.open) document.body.classList.remove('case-open'); viewerImage.removeAttribute('src'); });

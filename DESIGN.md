@@ -16,3 +16,6 @@
 
 ## Typography and client emphasis
 Golos Text 400–800 for page typography; supplied raster typography remains unchanged. Client section is a dedicated editorial block with names as text, numbered and separated by fine rules; no invented logos or client outcomes. Active navigation has a fine underline. Contact prompt remains non-interactive until a real destination is supplied.
+
+## Portfolio handoff
+Cases: approximately three image-led slides per project, short description plus photographs, per Daria clarification. Image viewer consumes real links marked data-gallery and data-caption, supports arrows/Escape. No demo work is shown. Process text is provisional pending Daria confirmation. Contacts unchanged.
