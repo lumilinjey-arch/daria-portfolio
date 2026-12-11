@@ -13,3 +13,6 @@
 
 ## Refinement pass
 Первый экран: крупное имя, спокойная серебристая звезда, дымчатая панель с тонкой гранью. Навигация с компактными стеклянными акцентами. Галерея — один широкий и два компактных пронумерованных плейсхолдера, без фиктивных работ. Категории меняются с коротким затуханием и сдвигом; reduced motion отключает движение. Кейс: обложка, задача, роль, визуальное решение, результат. Композиция исходников «Обо мне» остаётся без изменений, в согласованном уменьшенном размере и со смещением влево.
+
+## Typography and client emphasis
+Golos Text 400–800 for page typography; supplied raster typography remains unchanged. Client section is a dedicated editorial block with names as text, numbered and separated by fine rules; no invented logos or client outcomes. Active navigation has a fine underline. Contact prompt remains non-interactive until a real destination is supplied.
